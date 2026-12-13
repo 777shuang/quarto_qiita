@@ -1,0 +1,23 @@
+global Callout = (el) ->
+  callout_types =
+    none: "info"
+    note: "info"
+    important: "info"
+    tip: "info"
+    warning: "warn"
+    caution: "alert"
+
+  callout_qiita = callout_types[el.type]
+  if callout_qiita
+    content = el.content
+    if pandoc.utils.type(content) == "Block"
+      content = {content}
+
+    blocks = {
+      pandoc.RawBlock "markdown", ":::note #{callout_qiita}",
+      ...content,
+      pandoc.RawBlock "markdown", ":::"
+    }
+    return blocks
+
+  el
