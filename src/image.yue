@@ -1,3 +1,35 @@
+get_upstream = () ->
+  ok, out, err = pandoc.system.command(
+    "git",
+    {"rev-parse", "--abbrev-ref", "--symbolic-full-name", "@{upstream}"}
+  )
+  return if not out or string.match(out, "^%s*$") then ""
+  else string.match(out, "^[^/]*")
+
+getRepo = () ->
+  remote = get_upstream()
+
+  ok, out, err = pandoc.system.command("git", {"remote", "get-url", remote})
+  if not out or string.match(out, "^%s*$") then return "", ""
+
+  url = string.match(out, "^%s*(.-)%s*$")
+  repo = string.match(url, "^https?://github%.com/([^%s?#]+)")
+  if not repo then repo = string.match(url, "^git@github%.com:([^%s?#]+)")
+  if not repo then repo = string.match(url, "^ssh://git@github%.com/([^%s?#]+)")
+  if not repo then return "", ""
+
+  return string.gsub(repo, "%.git$", "")
+
+get_branch = () ->
+  ok, out, err = pandoc.system.command("git", {"branch", "--show-current"})
+  if not out or string.match(out, "^%s*$") then return ""
+  else return string.match(out, "^%s*(.-)%s*$")
+
+repo = getRepo()
+branch = get_branch()
+
 global Image = (el) ->
   el.attr = pandoc.Attr()
+  if repo != "" and branch != ""
+    el.src = "https://raw.githubusercontent.com/#{repo}/#{branch}/#{el.src}"
   return el

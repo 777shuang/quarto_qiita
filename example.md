@@ -3,18 +3,20 @@ title: Quarto to qiita Example
 toc-title: Table of contents
 ---
 
-## Heading
-
-This filter adds formatting to heading text.
+# Callout
 
 :::note info
 <details open>
 <summary>
-テスト
+Calloutのテスト
 </summary>
 
 
-aaa
+You can use `collapse="true"` to collapse it by default or
+`collapse="false"` to make a collapsible callout that is expanded by
+default.
 
 </details>
 :::
+
+![画像のテスト](https://raw.githubusercontent.com/777shuang/quarto_qiita/main/image.png)

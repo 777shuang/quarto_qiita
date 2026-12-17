@@ -12,3 +12,5 @@ format: markdown
 You can use `collapse="true"` to collapse it by default or `collapse="false"` to make a collapsible callout that is expanded by default.
 
 :::
+
+![画像のテスト](image.png)

@@ -10,8 +10,10 @@ files = {
     for path in SRC.rglob("*.yue")
 }
 
+for lua_source in DEST.rglob("*.lua"):
+    lua_source.unlink() # DEST以下のluaを削除
 for src, dest in files.items():
-    subprocess.run(["yue", src, "-o", dest])
+    subprocess.run(["yue", src, "-o", dest], check=True)
 
 with open("template.yml", "r", encoding="utf-8") as f:
     data = yaml.safe_load(f) or {}
