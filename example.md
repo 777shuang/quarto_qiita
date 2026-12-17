@@ -7,9 +7,7 @@ toc-title: Table of contents
 
 :::note info
 <details open>
-<summary>
-Calloutのテスト
-</summary>
+<summary>Calloutのテスト</summary>
 
 
 You can use `collapse="true"` to collapse it by default or

@@ -23,9 +23,7 @@ global Callout = (el) ->
           "html",
           if el.collapse == "true" then "<details>" else "<details open>"
         ),
-        pandoc.RawBlock("html", "<summary>")
-        el.title,
-        pandoc.RawBlock("html", "</summary>\n\n")
+        pandoc.RawBlock("html", "<summary>#{pandoc.utils.stringify(el.title)}</summary>\n\n")
       }
       after_blocks = {
         pandoc.RawBlock("html", "</details>"),
